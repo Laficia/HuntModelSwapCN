@@ -33,7 +33,8 @@ jobs:
                   p = pathlib.PurePosixPath(name)
                   if p.is_absolute() or '..' in p.parts or '.git' in p.parts:
                       raise RuntimeError('Unsafe archive path')
-              z.extractall('.')
+              z.extractall(members=(name for name in z.namelist()
+                                    if pathlib.PurePosixPath(name).name != 'release-notes.zh-CN.md'))
           PY
           git restore --source=HEAD -- .github/workflows
       - name: Publish reviewed source
@@ -48,4 +49,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" "$RUNNER_TEMP/latest.zip" SHA256SUMS.txt --title "狩猎模型替换 $VERSION（开发测试版）" --latest --notes-file release-notes.zh-CN.md --target "$(git rev-parse HEAD)"
+          gh release create "v$VERSION" "$RUNNER_TEMP/latest.zip" SHA256SUMS.txt --title "狩猎模型替换 $VERSION（开发测试版）" --latest --notes "[安装与使用指南]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/HEAD/README.md)" --target "$(git rev-parse HEAD)"

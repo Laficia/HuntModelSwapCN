@@ -17,7 +17,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "狩猎外观、名字、等级、头标与对应技能演示，支持 SS 及随从",
-    "Changelog": "0.1.0.25 新增模型被击倒演示。在动作控制中点击「演示击倒」或输入 /hms down，模型倒地后自动恢复。可暂停、继续或用 /hms up 提前起身。飞行模型使用对应的下落和落地动作。",
+    "Changelog": "",
     "AcceptsFeedback": true,
     "DownloadLinkInstall": "https://github.com/Laficia/HuntModelSwapCN/releases/download/v0.1.0.25/latest.zip",
     "IsTestingExclusive": false,

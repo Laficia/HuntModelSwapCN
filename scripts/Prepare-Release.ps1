@@ -16,6 +16,7 @@ foreach ($property in @{
     DownloadLinkInstall = $download
     DownloadLinkUpdate = $download
     DownloadLinkTesting = $download
+    Changelog = ''
     LastUpdate = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
     IsHide = $false
     IsTestingExclusive = $false
@@ -38,13 +39,13 @@ $packageFiles = @{}
 foreach ($name in @('HuntModelSwapCN.dll','HuntModelSwapCN.json','HuntModelSwapCN.deps.json')) {
     $packageFiles[$name] = Join-Path $release $name
 }
-foreach ($name in @('README.md','RESEARCH.md','LICENSE','THIRD_PARTY_NOTICES.md')) { $packageFiles[$name] = Join-Path $taskRoot $name }
+foreach ($name in @('README.md','docs/USER_GUIDE.zh-CN.md','RESEARCH.md','LICENSE','THIRD_PARTY_NOTICES.md')) { $packageFiles[$name] = Join-Path $taskRoot $name }
 Write-Archive (Join-Path $staging 'latest.zip') $packageFiles
 
 $sourceFiles = @{}
 foreach ($name in @('.gitignore','Directory.Build.props','LICENSE','README.md','RESEARCH.md','THIRD_PARTY_NOTICES.md',
-    'pluginmaster.json','release-notes.zh-CN.md')) { $sourceFiles[$name] = Join-Path $taskRoot $name }
-foreach ($folder in @('src','tests','tools','scripts','.github')) {
+    'pluginmaster.json')) { $sourceFiles[$name] = Join-Path $taskRoot $name }
+foreach ($folder in @('src','tests','tools','scripts','docs','.github')) {
     Get-ChildItem -LiteralPath (Join-Path $taskRoot $folder) -Recurse -File -Force |
         Where-Object { $_.FullName -notmatch '[\\/](bin|obj|\.git|\.vs)[\\/]' } |
         ForEach-Object {
@@ -58,7 +59,7 @@ $checksums = foreach ($name in @('latest.zip','source.zip')) {
     "$hash  $name"
 }
 [IO.File]::WriteAllText((Join-Path $taskRoot 'SHA256SUMS.txt'), ($checksums -join "`n") + "`n", [Text.UTF8Encoding]::new($false))
-foreach ($name in @('pluginmaster.json','SHA256SUMS.txt','README.md','LICENSE','release-notes.zh-CN.md')) {
+foreach ($name in @('pluginmaster.json','SHA256SUMS.txt','README.md','LICENSE')) {
     Copy-Item -LiteralPath (Join-Path $taskRoot $name) -Destination $staging -Force
 }
 [pscustomobject]@{ Version = $version; Staging = $staging; SourceFiles = $sourceFiles.Count
