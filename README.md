@@ -7,8 +7,10 @@
 在卫月的「设置 → 第三方插件库」添加以下地址，刷新后搜索 **狩猎模型替换**。在游戏内输入 `/hms` 打开。
 
 ```text
-https://raw.githubusercontent.com/Laficia/HuntModelSwapCN/main/pluginmaster.json
+https://raw.githubusercontent.com/Laficia/DalamudPlugins/main/pluginmaster.json
 ```
+
+此前使用的单独订阅 `https://raw.githubusercontent.com/Laficia/HuntModelSwapCN/main/pluginmaster.json` 继续保持兼容同步。
 
 当前为开发测试版。需要手动加载时，下载并解压 `latest.zip`，将解压后的 `HuntModelSwapCN.dll` 加入卫月的开发插件路径。
 
