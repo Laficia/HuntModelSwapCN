@@ -21,8 +21,9 @@ foreach ($property in @{
     IsHide = $false
     IsTestingExclusive = $false
 }.GetEnumerator()) { $index | Add-Member NoteProperty $property.Key $property.Value -Force }
-$indexText = ConvertTo-Json -InputObject @($index) -Depth 10
-[IO.File]::WriteAllText((Join-Path $taskRoot 'pluginmaster.json'), $indexText, [Text.UTF8Encoding]::new($false))
+# Keep the root pluginmaster.json reserved for the migration notice.
+$indexText = ConvertTo-Json -InputObject $index -Depth 10
+[IO.File]::WriteAllText((Join-Path $staging 'release-manifest.json'), $indexText, [Text.UTF8Encoding]::new($false))
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 function Write-Archive([string]$Destination, [hashtable]$Files) {
@@ -43,8 +44,9 @@ foreach ($name in @('README.md','docs/USER_GUIDE.zh-CN.md','RESEARCH.md','LICENS
 Write-Archive (Join-Path $staging 'latest.zip') $packageFiles
 
 $sourceFiles = @{}
-foreach ($name in @('.gitignore','Directory.Build.props','LICENSE','README.md','RESEARCH.md','THIRD_PARTY_NOTICES.md',
-    'pluginmaster.json')) { $sourceFiles[$name] = Join-Path $taskRoot $name }
+foreach ($name in @('.gitignore','Directory.Build.props','LICENSE','README.md','RESEARCH.md','THIRD_PARTY_NOTICES.md')) {
+    $sourceFiles[$name] = Join-Path $taskRoot $name
+}
 foreach ($folder in @('src','tests','tools','scripts','docs','.github')) {
     Get-ChildItem -LiteralPath (Join-Path $taskRoot $folder) -Recurse -File -Force |
         Where-Object { $_.FullName -notmatch '[\\/](bin|obj|\.git|\.vs)[\\/]' } |
@@ -59,8 +61,8 @@ $checksums = foreach ($name in @('latest.zip','source.zip')) {
     "$hash  $name"
 }
 [IO.File]::WriteAllText((Join-Path $taskRoot 'SHA256SUMS.txt'), ($checksums -join "`n") + "`n", [Text.UTF8Encoding]::new($false))
-foreach ($name in @('pluginmaster.json','SHA256SUMS.txt','README.md','LICENSE')) {
+foreach ($name in @('SHA256SUMS.txt','README.md','LICENSE')) {
     Copy-Item -LiteralPath (Join-Path $taskRoot $name) -Destination $staging -Force
 }
 [pscustomobject]@{ Version = $version; Staging = $staging; SourceFiles = $sourceFiles.Count
-    Subscription = "https://raw.githubusercontent.com/$Repository/main/pluginmaster.json" }
+    Subscription = 'https://raw.githubusercontent.com/Laficia/DalamudPlugins/main/pluginmaster.json' }
