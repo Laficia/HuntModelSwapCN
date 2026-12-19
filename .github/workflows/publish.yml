@@ -52,4 +52,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" "$RUNNER_TEMP/latest.zip" SHA256SUMS.txt --title "狩猎模型替换 $VERSION（开发测试版）" --latest --notes "[安装与使用指南]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/HEAD/README.md)" --target "$(git rev-parse HEAD)"
+          gh release create "v$VERSION" "$RUNNER_TEMP/latest.zip" SHA256SUMS.txt --title "狩猎模型替换 $VERSION" --latest --notes "[安装与使用指南]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/HEAD/README.md)" --target "$(git rev-parse HEAD)"
